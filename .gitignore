@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Datasets, models and experiment outputs (not distributed)
+train/
+test/
+data/
+results/
+runs/
+checkpoints/
+templates/
+outputs/
+output/
+logs/
+assets/
+*.pt
+*.pth
+*.npy
+*.npz
+*.pkl
+*.mp4
+*.avi
+*.task
+
+# Third-party code (clone separately, see README)
+external/
+
+# Local tooling
+.tmp/
+.vscode/
+.idea/

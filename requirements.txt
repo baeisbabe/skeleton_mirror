@@ -1,0 +1,6 @@
+# Realtime Fitness Mirror runtime (Python 3.10 recommended)
+mediapipe==0.10.35
+numpy>=1.26,<2.3
+opencv-contrib-python>=4.10,<4.14
+torch>=2.1
+scipy>=1.11

@@ -1,0 +1,106 @@
+{
+  "schema_version": "fit3d_pairwise_preprocess_v1",
+  "source_directory": "train",
+  "subjects": {
+    "train": ["s03", "s04", "s05", "s07", "s08", "s09"],
+    "validation": ["s10"],
+    "test": ["s11"]
+  },
+  "cameras": ["50591643", "58860488", "60457274", "65906101"],
+  "reference_camera": "65906101",
+  "actions": [
+    "band_pull_apart",
+    "barbell_row",
+    "barbell_shrug",
+    "clean_and_press",
+    "deadlift",
+    "drag_curl",
+    "dumbbell_biceps_curls",
+    "dumbbell_curl_trifecta",
+    "dumbbell_hammer_curls",
+    "dumbbell_high_pulls",
+    "dumbbell_overhead_shoulder_press",
+    "dumbbell_reverse_lunge",
+    "dumbbell_scaptions",
+    "neutral_overhead_shoulder_press",
+    "one_arm_row",
+    "overhead_extension_thruster",
+    "overhead_trap_raises",
+    "side_lateral_raise",
+    "squat",
+    "standing_ab_twists",
+    "w_raise",
+    "warmup_10",
+    "warmup_17",
+    "warmup_18",
+    "warmup_2",
+    "warmup_3",
+    "warmup_4",
+    "warmup_7",
+    "warmup_9"
+  ],
+  "excluded_actions": [
+    "barbell_dead_row",
+    "burpees",
+    "diamond_pushup",
+    "man_maker",
+    "mule_kick",
+    "pushup",
+    "walk_the_box",
+    "warmup_1",
+    "warmup_11",
+    "warmup_12",
+    "warmup_13",
+    "warmup_14",
+    "warmup_15",
+    "warmup_16",
+    "warmup_19",
+    "warmup_5",
+    "warmup_6",
+    "warmup_8"
+  ],
+  "mediapipe": {
+    "version": "0.10.20",
+    "static_image_mode": false,
+    "model_complexity": 1,
+    "smooth_landmarks": true,
+    "enable_segmentation": false,
+    "min_detection_confidence": 0.5,
+    "min_tracking_confidence": 0.5
+  },
+  "temporal": {
+    "resample_frames": 128,
+    "window_frames": 64,
+    "phase_starts": [0, 16, 32, 48, 64]
+  },
+  "vicon": {
+    "key": "joints3d_25",
+    "joint_count": 25,
+    "root_index": 0,
+    "axis_transform": [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+    "limbs": [
+      [10, 9], [9, 8], [8, 11], [8, 14], [11, 12], [14, 15],
+      [12, 13], [15, 16], [8, 7], [7, 0], [0, 1], [0, 4],
+      [1, 2], [4, 5], [2, 3], [5, 6], [13, 21], [13, 22],
+      [16, 23], [16, 24], [3, 17], [3, 18], [6, 19], [6, 20]
+    ]
+  },
+  "downstream_loss": {
+    "smooth_l1_beta": 0.1,
+    "ranking_margin": 0.05,
+    "lambda_rank": 0.0,
+    "minimum_proxy_gap": 0.1,
+    "maximum_ranking_pairs_per_batch": 128,
+    "same_reference_fields": [
+      "reference_action",
+      "reference_subject",
+      "reference_repetition",
+      "reference_phase"
+    ]
+  },
+  "pilot_expectations": {
+    "jobs": 928,
+    "repetitions": 4772,
+    "windows": 23860
+  }
+}
